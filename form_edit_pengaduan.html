@@ -1,0 +1,43 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h3 class="mb-4">Edit Pengaduan Masyarakat</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label>ID Pengaduan</label>
+            <input type="text" class="form-control" value="{{ pengaduan[0] }}" readonly>
+        </div>
+        <div class="mb-3">
+            <label>Nama Pengguna</label>
+            <input type="text" class="form-control" value="{{ pengaduan[1] }}" readonly>
+        </div>
+        <div class="mb-3">
+            <label>Judul Pengaduan</label>
+            <input type="text" name="judul" class="form-control" value="{{ pengaduan[2] }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Isi Pengaduan</label>
+            <textarea name="isi" class="form-control">{{ pengaduan[3] }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="kategori" class="form-label">Kategori Pengaduan</label>
+            <select class="form-select" id="kategori" name="kategori_id" required>
+                {% for k in kategori_list %}
+                    <option value="{{ k[0] }}" {% if k[0] == pengaduan[3] %}selected{% endif %}>
+                        {{ k[1] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Status</label>
+            <select name="status" class="form-control">
+                <option value="pending" {% if pengaduan[4] == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="proses" {% if pengaduan[4] == 'proses' %}selected{% endif %}>Proses</option>
+                <option value="selesai" {% if pengaduan[4] == 'selesai' %}selected{% endif %}>Selesai</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+    </form>
+</div>
+{% endblock %}

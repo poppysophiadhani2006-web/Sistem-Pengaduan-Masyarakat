@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Datang - Sistem Pengaduan Masyarakat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #ffe6e9, #fdf6f8);
+      min-height: 100vh;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      border-bottom: 1px solid #f3d1d8;
+    }
+
+    .nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 40px;
+    }
+
+    .nav ul li a {
+      color: #c44c74;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #c44c74;
+      left: 0;
+      bottom: -5px;
+      transition: width 0.3s ease;
+    }
+
+    .nav ul li a:hover {
+      color: #a3395d;
+    }
+
+    .nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .overlay {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 20px 40px;
+      text-align: center;
+      animation: fadeIn 1.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title {
+      font-size: 3.5em;
+      font-weight: 800;
+      color: #c44c74;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title i {
+      font-size: 1.2em;
+    }
+
+    .tagline {
+      font-size: 1.2em;
+      color: #666;
+      max-width: 720px;
+      margin-bottom: 35px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      padding: 14px 36px;
+      background: #c44c74;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1em;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(196, 76, 116, 0.3);
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #a3395d;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(163, 57, 93, 0.4);
+    }
+
+    footer {
+      padding: 15px 0;
+      text-align: center;
+      font-size: 0.9em;
+      color: #999;
+      border-top: 1px solid #f3d1d8;
+      background: #fffafc;
+    }
+
+    @media (max-width: 768px) {
+      .title {
+        font-size: 2.4em;
+        flex-direction: column;
+      }
+
+      .tagline {
+        font-size: 1em;
+      }
+
+      .nav ul {
+        gap: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i> Beranda</a></li>
+      <li><a href="/tentang"><i class="fas fa-info-circle"></i> Tentang</a></li>
+    </ul>
+  </nav>
+
+  <div class="overlay">
+    <div class="title"><i class="fas fa-bullhorn"></i> Sistem Pengaduan Masyarakat</div>
+    <div class="tagline">
+      Sampaikan keluhan, masukan, atau laporan Anda dengan mudah dan cepat.<br />
+      Kami siap mendengar dan menindaklanjuti setiap pengaduan demi masyarakat yang lebih baik.
+    </div>
+    <a href="/login"><button class="btn"><i class="fas fa-sign-in-alt"></i> Masuk / Kirim Pengaduan</button></a>
+  </div>
+
+  <footer>© 2025 Sistem Pengaduan Masyarakat - Transparansi & Akuntabilitas</footer>
+
+</body>
+</html>

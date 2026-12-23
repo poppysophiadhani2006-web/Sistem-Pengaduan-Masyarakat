@@ -1,0 +1,96 @@
+{% extends 'user/layout.html' %}
+
+{% block isi %}
+<style>
+  .about-card {
+    background-color: #F8EDEB; /* pink nude */
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(195, 106, 106, 0.15);
+    padding: 30px 35px;
+    font-family: 'Roboto', sans-serif;
+    color: #4A4A4A;
+    max-width: 800px;
+    margin: 40px auto;
+  }
+
+  .about-card h2 {
+    font-weight: 700;
+    color: #C36A6A; /* pink gelap */
+    margin-bottom: 25px;
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .about-card h4 {
+    font-weight: 600;
+    color: #8B3A3A;
+    margin-bottom: 20px;
+  }
+
+  .about-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 25px;
+  }
+
+  .about-card ul li {
+    background: #F1D9D9;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    color: #6B3B3B;
+    box-shadow: inset 0 0 5px #d9baba;
+  }
+
+  .about-card ul li::before {
+    content: "✔️";
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 1.2rem;
+  }
+
+  .highlight {
+    background-color: #E8C6C6;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: #7A3A3A;
+    text-align: center;
+    font-size: 1.15rem;
+  }
+</style>
+
+<div class="about-card">
+  <h2>Tentang Sistem Pengaduan Masyarakat</h2>
+
+  <h4>Visi Kami</h4>
+  <p>
+    Menjadi wadah pengaduan yang transparan, mudah diakses, dan responsif dalam menangani keluhan masyarakat, 
+    guna mewujudkan pelayanan publik yang lebih baik.
+  </p>
+
+  <h4>Layanan Kami</h4>
+  <ul>
+    <li>Menerima pengaduan berbagai masalah sosial dan pelayanan publik</li>
+    <li>Proses pengaduan cepat dan transparan dengan pelacakan status online</li>
+    <li>Pendampingan dan tindak lanjut pengaduan oleh petugas berkompeten</li>
+    <li>Kerja sama dengan berbagai instansi untuk solusi terbaik</li>
+    <li>Pengelolaan data pengaduan yang aman dan rahasia</li>
+  </ul>
+
+  <h4>Keunggulan Sistem Pengaduan Kami</h4>
+  <ul>
+    <li>User-friendly dan dapat diakses oleh seluruh lapisan masyarakat</li>
+    <li>Respon cepat dengan komunikasi terbuka</li>
+    <li>Data pengaduan terorganisir dan mudah dipantau</li>
+    <li>Meningkatkan kualitas pelayanan publik melalui partisipasi aktif masyarakat</li>
+  </ul>
+
+  <div class="highlight">
+    Bersama kami, suarakan keluhan Anda dan wujudkan perubahan nyata untuk lingkungan yang lebih baik.
+  </div>
+</div>
+{% endblock %}

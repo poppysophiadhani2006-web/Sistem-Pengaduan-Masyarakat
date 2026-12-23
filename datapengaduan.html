@@ -1,0 +1,172 @@
+{% extends 'admin/layout.html' %}
+
+{% block content %}
+<style>
+    .table-container {
+        overflow-x: auto;
+    }
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+    .modern-table th, .modern-table td {
+        padding: 15px;
+        text-align: left;
+    }
+    .modern-table th {
+        background-color: #f8f9fa;
+        color: #495057;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    .modern-table td {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .modern-table tbody tr:hover td {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.85rem;
+        display: inline-block;
+    }
+    .status-Dikirim { background-color: #ffe0b2; color: #e65100; }
+    .status-Diproses { background-color: #bbdefb; color: #1565c0; }
+    .status-Selesai { background-color: #c8e6c9; color: #2e7d32; }
+
+    .action-btn {
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .action-btn-edit {
+        background-color: #2196f3;
+        color: white;
+    }
+    .action-btn-edit:hover {
+        background-color: #1976d2;
+    }
+    .action-btn-delete {
+        background-color: #f44336;
+        color: white;
+    }
+    .action-btn-delete:hover {
+        background-color: #d32f2f;
+    }
+    .action-btn i {
+        margin-right: 5px;
+    }
+
+    .flash-message {
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        animation: fadeIn 0.5s ease-out;
+    }
+    .flash-message.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .flash-message.danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    .flash-message.warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+    .flash-message .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+        transition: opacity 0.2s ease;
+    }
+    .flash-message .close-btn:hover { opacity: 1; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<h1 class="text-3xl font-bold mb-6 text-gray-800">Kelola Pengaduan Masyarakat</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }} relative" role="alert">
+                {{ message }}
+                <button type="button" class="close-btn absolute right-4 top-1/2 -translate-y-1/2" onclick="this.parentElement.style.display='none';">&times;</button>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="card p-6 rounded-xl shadow-lg bg-white">
+    <div class="mb-6 flex items-center justify-between">
+        <input type="text" placeholder="Cari nama pelapor..." class="p-3 border border-gray-300 rounded-lg w-1/3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+    </div>
+
+    <div class="table-container">
+        <table class="modern-table">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th>ID</th>
+                    <th>Pengguna</th>
+                    <th>Judul</th>
+                    <th>Isi Laporan</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Kategori</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in hasil %}
+                <tr>
+                    <td>{{ p[0] }}</td>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ p[2] }}</td>
+                    <td>{{ p[3] }}</td>
+                    <td>{{ p[4] }}</td>
+                    <td>{{ p[5] }}</td> 
+                    <td>
+                        <span class="status-badge status-{{ p[4] }}">{{ p[6] }}</span>
+                    </td>
+                    <td class="flex space-x-2">
+                        <a href="/admin/edit-pengaduan/{{ p[0] }}" class="action-btn action-btn-edit">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <form action="/admin/hapus-pengaduan/{{ p[0] }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pengaduan ini?');">
+                            <button type="submit" class="action-btn action-btn-delete">
+                                <i class="fas fa-trash-alt"></i> Hapus
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-gray-500">Tidak ada data pengaduan.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
